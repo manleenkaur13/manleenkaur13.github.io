@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Manleen Kaur</title>
+<meta name="description" content="Dr. Manleen Kaur, biomedical engineer: electrochemical biosensors, microfluidics and point-of-care diagnostic devices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident scientist's portfolio; precise, warm, one tap from contact
+   IDEA: a living lab-on-chip: sample flows through a channel, hits the electrode, the signal draws itself
+   PICTURE: large animated SVG chip on a deep prussian field; later a bench-to-device pipeline diagram
+   COLOUR and TYPE: deep prussian field, white plate, carmine signal, pale-blue fluid; Literata display + Red Hat Text
+   LAYOUT: full-bleed dark hero (name, role, contacts | chip), stat strip, featured work, pipeline, expertise, timeline, contact band */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#10131a,#e8ebf1);--mute:light-dark(#4a5263,#a2abbb);
+--line:light-dark(#dde2ea,#262c37);--pru:light-dark(#0b4f8a,#6aa8e6);--car:light-dark(#c1121f,#ff5a63);
+--tint:light-dark(#f2f6fb,#141a23);--deep:#08213d;--deep2:#0b2f57;--fluid:#7cc4ff;--sig:#ff4d5a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(42px,6.4vw,72px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:10px}h3{font-size:20px;line-height:1.25}
+.sub{color:var(--mute);max-width:62ch;margin:0 0 28px;font-size:17px}
+a{color:var(--pru)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 88%,transparent);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;gap:6px 24px;align-items:center;flex-wrap:wrap;padding:12px max(5vw,16px)}
+nav b{font-family:Literata,serif;font-weight:600;margin-right:auto;font-size:17px}
+nav a{color:#b9cde3;text-decoration:none;font-size:15px;padding:6px 0}nav a:hover{color:#fff}
+nav .cta{background:#fff;color:var(--deep);padding:7px 16px;border-radius:9px;font-weight:600}
+.hero{background:radial-gradient(1200px 600px at 80% 30%,var(--deep2),var(--deep));color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;position:relative;z-index:1}
+.kicker{color:var(--fluid);font-weight:600;font-size:16px;margin:0 0 14px}
+.role{font-size:clamp(18px,2vw,21px);color:#cfe0f2;margin:16px 0 0;max-width:34ch}
+.lede{font-size:17px;color:#b9cde3;max-width:54ch;margin:16px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;font:600 16px "Red Hat Text",sans-serif;text-decoration:none;border:1.5px solid currentColor;color:inherit;background:transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--sig);border-color:var(--sig);color:#fff}
+.hero .btn:not(.pri){color:#fff;border-color:rgba(255,255,255,.45)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--fluid);outline-offset:2px}
+.btn svg{width:18px;height:18px;flex:none}
+.cardline{margin-top:20px;color:#9fb6cf;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.cardline span{white-space:nowrap;color:#fff;font-weight:500}
+.fig{position:relative;aspect-ratio:6/5;width:100%;max-height:580px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:500 13px "Red Hat Text",sans-serif;fill:#b9cde3}
+.stats{background:var(--deep);color:#fff;border-top:1px solid rgba(255,255,255,.12)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:22px max(5vw,16px) 30px}
+.stat{padding:10px 18px;border-left:1px solid rgba(255,255,255,.15)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font:700 clamp(30px,3.6vw,44px)/1.05 Literata,serif;color:#fff}
+.stat span{color:#9fb6cf;font-size:14.5px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fc{background:var(--tint);border-radius:18px;padding:26px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;align-items:start;transition:transform .2s,box-shadow .2s}
+.fc:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(8,33,61,.45)}
+.fc svg{width:72px;height:72px}
+.fc p{margin:8px 0 10px;color:var(--mute)}
+.fc .tags{margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tags span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 11px;font-size:14px}
+.pipe{margin-top:8px}
+.pipe .fig2{position:relative;height:210px}
+.pipe .fig2 svg{position:absolute;inset:0;width:100%;height:100%}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:8px}
+.steps div{font-size:15px;color:var(--mute)}
+.steps b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card ul{margin:10px 0 0;padding-left:18px}.card li{margin:4px 0}
+.card h3{display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--car);flex:none}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.tl{list-style:none;margin:18px 0 0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 28px 26px}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--pru)}
+.tl li.now::before{background:var(--car);border-color:var(--car);box-shadow:0 0 0 5px color-mix(in srgb,var(--car) 22%,transparent)}
+.when{font-size:14px;color:var(--mute);white-space:nowrap}
+.org{color:var(--pru);font-weight:600}
+.tl p{margin:6px 0 0;max-width:68ch}
+.mini{background:var(--tint);border-radius:16px;padding:20px 22px;margin-top:18px}
+.mini ul{margin:0;padding-left:18px}.mini li{margin:6px 0}
+.contact{background:radial-gradient(900px 500px at 15% 0%,var(--deep2),var(--deep));color:#fff}
+.contact h2{color:#fff;font-size:clamp(34px,4.4vw,52px)}.contact p{color:#b9cde3;max-width:60ch;font-size:17px}
+.contact .rows{display:grid;gap:12px;margin:26px 0 0;max-width:680px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px 16px}
+.row .k{width:64px;color:#9fb6cf;font-size:14px}.row .v{font-weight:600;font-size:18px;margin-right:auto;overflow-wrap:anywhere}
+.row .btn{color:#fff;border-color:rgba(255,255,255,.45);min-height:44px}
+.row .btn.pri{border-color:var(--sig)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#fff;color:var(--deep);padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{background:var(--deep);color:#9fb6cf;padding:20px max(5vw,16px);font-size:14px;text-align:center;border-top:1px solid rgba(255,255,255,.1)}
+.trace{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 2.6s .4s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.pulse{animation:pulse 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{50%{opacity:.35;transform:scale(1.35)}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.trace{animation:none;stroke-dashoffset:0}.pulse{animation:none}.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.flow{display:none}}
+@media(max-width:900px){.hero .wrap,.two{grid-template-columns:minmax(0,1fr)}.fig{max-height:440px}.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.stat:nth-child(3){border-left:0;padding-left:0}.steps{grid-template-columns:minmax(0,1fr)}.pipe .fig2{display:none}}
+@media(max-width:600px){nav .links{display:none}.fc{grid-template-columns:minmax(0,1fr)}.fig text{font-size:16px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Manleen Kaur, PhD</b><span class="links" style="display:contents"><a href="#work">Work</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a></span><a class="cta" href="#contact">Contact</a></div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <p class="kicker">Biomedical engineer · PhD, IIT Delhi</p>
+    <h1>Dr. Manleen Kaur</h1>
+    <p class="role">I turn electrochemical biosensing research into working point-of-care devices.</p>
+    <p class="lede">From aptamer probes and electrode surfaces to microfluidic chips, clinical samples and a packaged device. Co-founder of BioAlert Technologies; now Project Scientist at Shiv Nadar.</p>
+    <div class="btns">
+      <a class="btn pri" href="mailto:manleenkaur13@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email me</a>
+      <a class="btn" href="tel:+919873961039"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
+      <a class="btn" href="https://wa.me/919873961039"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/></svg>WhatsApp</a>
+    </div>
+    <div class="cardline"><span>manleenkaur13@gmail.com</span><span>+91 98739 61039</span><span style="color:#9fb6cf;font-weight:400">New Delhi, India</span></div>
+  </div>
+  <div class="fig" role="img" aria-label="Animated microfluidic chip: sample flows through a serpentine channel to a three-electrode sensor, and the voltammetry signal draws below">
+    <svg id="chip" viewBox="0 0 600 500" aria-hidden="true">
+      <defs>
+        <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".16"/><stop offset="1" stop-color="#ffffff" stop-opacity=".05"/></linearGradient>
+        <filter id="gl"><feGaussianBlur stdDeviation="3"/></filter>
+        <path id="ch" d="M110 110 H420 a22 22 0 0 1 0 44 H160 a22 22 0 0 0 0 44 H420 a22 22 0 0 1 0 44 H300"/>
+      </defs>
+      <rect x="74" y="72" width="420" height="250" rx="24" fill="#000" opacity=".25"/>
+      <rect x="62" y="58" width="420" height="250" rx="24" fill="url(#pl)" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+      <use href="#ch" fill="none" stroke="#2c6fb0" stroke-width="14" stroke-linecap="round"/>
+      <use href="#ch" fill="none" stroke="var(--fluid)" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+      <g class="flow" fill="#fff">
+        <circle r="4"><animateMotion dur="6s" repeatCount="indefinite"><mpath href="#ch"/></animateMotion></circle>
+        <circle r="3"><animateMotion dur="6s" begin="-1.5s" repeatCount="indefinite"><mpath href="#ch"/></animateMotion></circle>
+        <circle r="4"><animateMotion dur="6s" begin="-3s" repeatCount="indefinite"><mpath href="#ch"/></animateMotion></circle>
+        <circle r="3"><animateMotion dur="6s" begin="-4.5s" repeatCount="indefinite"><mpath href="#ch"/></animateMotion></circle>
+      </g>
+      <circle cx="110" cy="110" r="17" fill="var(--deep)" stroke="var(--fluid)" stroke-width="4"/>
+      <g transform="translate(300 242)">
+        <circle r="44" fill="var(--sig)" opacity=".25" filter="url(#gl)" class="pulse"/>
+        <circle r="38" fill="var(--deep)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/>
+        <circle r="15" fill="var(--sig)"/>
+        <path d="M-28 -18 A33 33 0 0 0 -28 18" fill="none" stroke="#e8ebf1" stroke-width="6" stroke-linecap="round"/>
+        <path d="M22 -24 A33 33 0 0 1 22 24" fill="none" stroke="#8fa3bb" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <path d="M300 280 V330 M272 262 L240 330 M328 262 L360 330" stroke="#cfe0f2" stroke-width="3" opacity=".5"/>
+      <g fill="#cfe0f2" opacity=".85"><rect x="226" y="330" width="28" height="44" rx="4"/><rect x="286" y="330" width="28" height="44" rx="4"/><rect x="346" y="330" width="28" height="44" rx="4"/></g>
+      <path d="M110 110 L72 30" stroke="#6d89a8"/><text x="36" y="22">Sample inlet</text>
+      <path d="M442 132 L520 100" stroke="#6d89a8"/><text x="458" y="92">Microchannel</text>
+      <path d="M338 240 L520 214" stroke="#6d89a8"/><text x="462" y="206">Sensing electrode</text>
+      <text x="216" y="396">RE</text><text x="290" y="396">WE</text><text x="352" y="396">CE</text>
+      <g transform="translate(66 416)">
+        <rect width="476" height="74" rx="12" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.15)"/>
+        <path d="M20 52 H456" stroke="rgba(255,255,255,.18)"/>
+        <path class="trace" d="M24 48 C90 48 130 46 170 38 C210 28 228 12 250 14 C275 16 288 36 330 42 C380 48 420 48 448 48 C410 54 370 56 320 54 C280 52 262 64 238 62 C214 60 190 54 150 54 C100 54 60 52 24 48Z" fill="none" stroke="var(--sig)" stroke-width="2.6"/>
+        <text x="350" y="26">Signal readout</text>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<section class="stats"><div class="wrap">
+  <div class="stat"><b>7 yrs</b><span>in biosensor R&amp;D, since 2019</span></div>
+  <div class="stat"><b>1</b><span>start-up co-founded</span></div>
+  <div class="stat"><b>2</b><span>MeitY-funded projects</span></div>
+  <div class="stat"><b>3</b><span>clinical matrices: plasma, serum, whole blood</span></div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <h2 class="rv">Featured work</h2>
+  <p class="sub rv">Research that leaves the bench.</p>
+  <div class="feat">
+    <article class="fc rv">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="20" width="56" height="34" rx="8" fill="var(--pru)"/><rect x="14" y="26" width="26" height="22" rx="3" fill="var(--bg)"/><path d="M17 40 l5-6 4 4 5-8 6 10" fill="none" stroke="var(--car)" stroke-width="2.5"/><circle cx="52" cy="37" r="6" fill="var(--car)"/></svg>
+      <div><h3>Sepsis detection: from lab to device</h3><p>Translated the lab's sepsis-detection research into a complete point-of-care device, then co-founded BioAlert Technologies Pvt. Ltd. to take it forward.</p><div class="tags"><span>Multiplexed sensing</span><span>Device integration</span><span>Start-up</span></div></div>
+    </article>
+    <article class="fc rv">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M10 50 Q36 18 62 50" fill="none" stroke="var(--pru)" stroke-width="10" stroke-linecap="round"/><g fill="var(--car)"><circle cx="22" cy="38" r="4"/><circle cx="36" cy="31" r="4"/><circle cx="50" cy="38" r="4"/></g></svg>
+      <div><h3>Wearable &amp; multiplexed electrodes</h3><p>Optimised and multiplexed electrode arrays at IIT Delhi; now fabricating and multiplexing flexible sensors for wearable formats at Shiv Nadar.</p><div class="tags"><span>Flexible electrodes</span><span>Multiplexing</span></div></div>
+    </article>
+    <article class="fc rv">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="8" y="14" width="56" height="44" rx="8" fill="var(--tint)" stroke="var(--pru)" stroke-width="2"/><path d="M16 26 H54 a6 6 0 0 1 0 12 H20 a6 6 0 0 0 0 12 H56" fill="none" stroke="var(--pru)" stroke-width="4" stroke-linecap="round"/></svg>
+      <div><h3>Microfluidic chip design</h3><p>Designed microfluidic chips in SolidWorks with BFlow (Spain) and modelled diffusion and mass transport in the channels with COMSOL.</p><div class="tags"><span>SolidWorks</span><span>COMSOL</span><span>International collaboration</span></div></div>
+    </article>
+    <article class="fc rv">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="34" r="20" fill="none" stroke="var(--pru)" stroke-width="4"/><path d="M24 34 q6-10 12 0 t12 0" fill="none" stroke="var(--car)" stroke-width="3"/><rect x="14" y="58" width="44" height="6" rx="3" fill="var(--pru)"/></svg>
+      <div><h3>Organ-on-chip &amp; 3D models</h3><p>Hands-on with 3D in vitro and organoid culture and iPSC work; currently contributing to a MeitY brain-on-a-chip project at Shiv Nadar.</p><div class="tags"><span>3D culture</span><span>iPSCs</span><span>Organ-on-chip</span></div></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band pipe" style="background:var(--tint)"><div class="wrap">
+  <h2 class="rv">Bench to bedside, end to end</h2>
+  <p class="sub rv">I work across every stage of a diagnostic device.</p>
+  <div class="fig2 rv"><svg id="pp" aria-hidden="true"></svg></div>
+  <div class="steps">
+    <div><b>Probe</b>Aptamers, SELEX, structure-switching designs</div>
+    <div><b>Surface</b>Gold and carbon functionalisation, electrodeposition</div>
+    <div><b>Chip</b>Microfluidics, photolithography, screen-printing</div>
+    <div><b>Readout</b>CV, SWV, DPV, EIS; calibration for POC use</div>
+    <div><b>Device</b>Packaging, integration, clinical samples</div>
+  </div>
+</div></section>
+
+<section class="band" id="expertise"><div class="wrap">
+  <h2 class="rv">Expertise</h2>
+  <p class="sub rv">Engineering depth with a life-sciences foundation.</p>
+  <div class="grid">
+    <div class="card rv"><h3><i class="dot"></i>Electrochemistry</h3><ul><li>CV, SWV, DPV and EIS</li><li>Electrode functionalisation</li><li>Electrocatalysis, electrochemical ROS generation</li></ul></div>
+    <div class="card rv"><h3><i class="dot"></i>Bioassays</h3><ul><li>Aptamer selection and modification</li><li>Plasma, serum and whole-blood assays</li><li>Infectious disease and microbiology</li></ul></div>
+    <div class="card rv"><h3><i class="dot"></i>Fabrication &amp; modelling</h3><ul><li>Photolithography, electrodeposition, screen-printing</li><li>SolidWorks chip design</li><li>COMSOL mass-transport simulation</li></ul></div>
+    <div class="card rv"><h3><i class="dot"></i>Cell &amp; molecular biology</h3><ul><li>3D in vitro and organoid models</li><li>iPSC culture and differentiation</li><li>qPCR, RNA extraction, mouse handling</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="experience" style="padding-top:0"><div class="wrap two">
+  <div>
+    <h2 class="rv">Experience</h2>
+    <ol class="tl">
+      <li class="now rv"><span class="when">2026 – present</span><h3>Project Scientist</h3><div class="org">Shiv Nadar</div><p>Working on two MeitY-funded projects: a brain-on-a-chip platform, and the fabrication and multiplexing of sensors for wearable sanitary pads.</p></li>
+      <li class="rv"><span class="when">Jan – Sep 2026</span><h3>Research Scientist</h3><div class="org">IIT Delhi</div><p>Translated the lab's sepsis-detection work into a complete device; co-founded BioAlert Technologies Pvt. Ltd.</p></li>
+      <li class="rv"><span class="when">May – Dec 2025</span><h3>Research Fellow</h3><div class="org">IIT Delhi</div><p>Optimised the developed electrodes and their multiplexing.</p></li>
+      <li class="rv"><span class="when">2019 – 2025</span><h3>Doctoral Researcher</h3><div class="org">IIT Delhi · Prof. Neetu Singh's lab</div><p>Electrochemical biosensors, microfluidics and clinical sample analysis.</p></li>
+    </ol>
+  </div>
+  <div>
+    <h2 class="rv">Education</h2>
+    <ol class="tl">
+      <li class="rv"><span class="when">2019 – 2025</span><h3>PhD, Biomedical Engineering</h3><div class="org">Indian Institute of Technology Delhi</div></li>
+      <li class="rv"><h3>M.Tech</h3><div class="org">Gautam Buddha University</div></li>
+    </ol>
+    <div class="mini rv"><ul>
+      <li><b>Certification:</b> ISO 13485:2016 Medical Device QMS Essentials (2026)</li>
+      <li><b>Teaching:</b> Cell Biology, B.Tech</li>
+      <li><b>Book chapter</b> (in preparation): portable opto-electrochemical sensing devices for forensic diagnostics and DNA analysis</li>
+      <li><b>Manuscript:</b> adaptive regulation of liposomal membrane permeability for controlled drug release (ChemComm communication)</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's build something that works.</h2>
+  <p>Open to faculty positions, postdoctoral and research roles, and collaborations in biosensing, microfluidics, organ-on-chip and diagnostic device development.</p>
+  <div class="rows">
+    <div class="row"><span class="k">Email</span><span class="v">manleenkaur13@gmail.com</span><a class="btn pri" href="mailto:manleenkaur13@gmail.com">Write</a><button class="btn" data-copy="manleenkaur13@gmail.com">Copy</button></div>
+    <div class="row"><span class="k">Phone</span><span class="v">+91 98739 61039</span><a class="btn" href="tel:+919873961039">Call</a><a class="btn" href="https://wa.me/919873961039">WhatsApp</a><button class="btn" data-copy="+91 98739 61039">Copy</button></div>
+  </div>
+</div></section>
+
+<footer>© 2026 Dr. Manleen Kaur · New Delhi, India</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+  const t=document.getElementById('toast');let h;
+  const show=m=>{t.textContent=m;t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),1800)};
+  document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.copy);show('Copied: '+b.dataset.copy)}
+    catch(e){show('Select and copy: '+b.dataset.copy)}
+  }));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){try{document.getElementById('chip').pauseAnimations()}catch(e){}}
+  const els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window&&!reduce){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+    els.forEach(e=>io.observe(e));
+  }else els.forEach(e=>e.classList.add('in'));
+  const s=document.getElementById('pp');
+  const icons=[
+    '<path d="M-14 8 q7-22 14 0 t14 0" fill="none" stroke="var(--car)" stroke-width="3"/>',
+    '<rect x="-16" y="-6" width="32" height="12" rx="3" fill="var(--pru)"/><path d="M-10 -6 v-8 M0 -6 v-10 M10 -6 v-8" stroke="var(--car)" stroke-width="3"/>',
+    '<path d="M-16 -8 H12 a5 5 0 0 1 0 10 H-12 a5 5 0 0 0 0 10 H16" fill="none" stroke="var(--pru)" stroke-width="3.5"/>',
+    '<path d="M-18 8 C-8 8 -6 -14 0 -12 C6 -10 8 8 18 8" fill="none" stroke="var(--car)" stroke-width="3"/>',
+    '<rect x="-12" y="-16" width="24" height="32" rx="5" fill="var(--pru)"/><rect x="-7" y="-10" width="14" height="10" rx="2" fill="var(--bg)"/>'];
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const n=5,pad=50,step=(W-pad*2)/(n-1),y=H/2;
+    let o=`<path d="M${pad} ${y} H${W-pad}" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>`;
+    o+=`<path d="M${pad} ${y} H${W-pad}" stroke="var(--pru)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${W}" stroke-dashoffset="${W}"><animate attributeName="stroke-dashoffset" to="0" dur="2s" fill="freeze" begin="indefinite" id="pa"/></path>`;
+    icons.forEach((ic,i)=>{const x=pad+step*i;o+=`<g transform="translate(${x} ${y})"><circle r="40" fill="var(--bg)" stroke="var(--pru)" stroke-width="2.5"/>${ic}</g>`});
+    s.innerHTML=o;
+    const a=s.querySelector('#pa');if(reduce){s.querySelectorAll('path')[1].setAttribute('stroke-dashoffset','0')}else{
+      const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){try{a.beginElement()}catch(e){}io2.disconnect()}},{threshold:.4});io2.observe(s)}};
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
